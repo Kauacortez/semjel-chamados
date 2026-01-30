@@ -1,292 +1,128 @@
+/* css/style.css - Estilos gerais para todas as páginas */
+
 /* RESET E CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #004a8f 0%, #0066cc 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    background: #f5f5f5;
     color: #333;
+    min-height: 100vh;
 }
 
-/* CONTAINER PRINCIPAL */
-.login-container {
-    width: 100%;
-    max-width: 450px;
-}
-
-/* CAIXA DE LOGIN */
-.login-box {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-    overflow: hidden;
-    padding: 40px;
-}
-
-/* LOGO */
-.logo-section {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.logo {
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(135deg, #0066cc 0%, #004a8f 100%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-}
-
-.logo i {
-    font-size: 40px;
+/* HEADER COMUM */
+.top-nav {
+    background: linear-gradient(135deg, #004a8f 0%, #0066cc 100%);
     color: white;
-}
-
-.logo-section h1 {
-    color: #004a8f;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #666;
-    font-size: 14px;
-}
-
-/* MENSAGEM DE BOAS-VINDAS */
-.welcome-message {
-    background: #f0f7ff;
-    border-left: 4px solid #0066cc;
-    padding: 15px;
-    border-radius: 6px;
-    margin-bottom: 25px;
-    font-size: 14px;
-}
-
-.welcome-message i {
-    color: #0066cc;
-    margin-right: 8px;
-}
-
-/* FORMULÁRIO */
-.login-form {
-    margin-bottom: 25px;
-}
-
-.input-group {
-    margin-bottom: 20px;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #444;
-    font-size: 14px;
-}
-
-.input-group label i {
-    margin-right: 8px;
-    color: #0066cc;
-    width: 20px;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 14px 15px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
-    transition: all 0.3s;
-    background: #f9f9f9;
-}
-
-.input-group input:focus {
-    border-color: #0066cc;
-    background: white;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
-}
-
-/* BOTÃO DE MOSTRAR SENHA */
-.password-toggle {
-    position: relative;
-    float: right;
-    margin-top: -35px;
-    margin-right: 15px;
-    cursor: pointer;
-    color: #666;
-}
-
-.password-toggle:hover {
-    color: #0066cc;
-}
-
-/* OPÇÕES DO FORMULÁRIO */
-.form-options {
+    padding: 15px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
-    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.checkbox {
+.nav-left {
     display: flex;
     align-items: center;
-    cursor: pointer;
+    gap: 20px;
 }
 
-.checkbox input {
-    margin-right: 8px;
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.forgot-password {
-    color: #0066cc;
+.back-btn {
+    color: white;
     text-decoration: none;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 15px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.logo-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.page-title {
+    font-size: 20px;
     font-weight: 500;
+    margin: 0;
 }
 
-.forgot-password:hover {
-    text-decoration: underline;
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
 }
 
-/* BOTÃO DE LOGIN */
-.login-btn {
-    width: 100%;
-    padding: 16px;
+/* UTILIDADES GLOBAIS */
+.hidden {
+    display: none !important;
+}
+
+.btn-primary {
     background: linear-gradient(135deg, #0066cc 0%, #004a8f 100%);
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
     cursor: pointer;
+    font-weight: 600;
     transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
 }
 
-.login-btn:hover {
+.btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 14px rgba(0, 102, 204, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 102, 204, 0.2);
 }
 
-.login-btn:active {
-    transform: translateY(0);
-}
-
-/* CREDENCIAIS DE DEMONSTRAÇÃO */
-.demo-credentials {
-    background: #fff8e1;
-    border: 1px dashed #ffb300;
-    border-radius: 8px;
-    padding: 15px;
-    margin-top: 20px;
-    font-size: 13px;
-}
-
-.demo-credentials p {
-    margin: 5px 0;
-}
-
-.demo-credentials code {
-    background: #fff;
-    padding: 2px 6px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-    font-family: monospace;
-}
-
-/* RODAPÉ */
-.login-footer {
-    text-align: center;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
+.btn-secondary {
+    background: #f5f5f5;
     color: #666;
-    font-size: 13px;
+    border: 2px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
 }
 
-.login-footer p {
-    margin: 5px 0;
+.btn-secondary:hover {
+    background: #e0e0e0;
 }
 
-.login-footer i {
-    margin-right: 8px;
-    color: #0066cc;
-}
-
-.version {
-    color: #999;
-    font-size: 12px;
-    margin-top: 15px !important;
-}
-
-/* MENSAGENS DO SISTEMA */
-.message-box {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    max-width: 350px;
-    z-index: 1000;
-}
-
-.message-content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    animation: slideIn 0.3s ease;
-}
-
-@keyframes slideIn {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-}
-
-.hidden {
-    display: none;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 480px) {
-    .login-box {
-        padding: 25px;
-        border-radius: 8px;
+/* RESPONSIVIDADE GERAL */
+@media (max-width: 768px) {
+    .top-nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
     }
     
-    body {
-        padding: 10px;
-        background: white;
-    }
-    
-    .login-container {
-        max-width: 100%;
-    }
-    
-    .logo {
-        width: 60px;
-        height: 60px;
-    }
-    
-    .logo i {
-        font-size: 30px;
+    .nav-left, .nav-right {
+        width: 100%;
+        justify-content: center;
     }
 }
